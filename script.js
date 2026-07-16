@@ -338,5 +338,61 @@ document.getElementById("solveBtn").onclick = function(){
         pathsContainer.appendChild(div);
 
     }
+// =====================================
+// Shortest Path(s)
+// =====================================
 
+// Find Minimum Length
+
+let minLength = allPaths[0].length;
+
+for(let i=1;i<allPaths.length;i++){
+
+    if(allPaths[i].length < minLength){
+
+        minLength = allPaths[i].length;
+
+    }
+
+}
+
+
+// Add Heading
+
+const heading = document.createElement("h3");
+
+heading.innerHTML =
+"Shortest Path(s) (" + minLength + " moves)";
+
+heading.style.marginTop = "20px";
+
+pathsContainer.appendChild(heading);
+
+
+// Display Every Shortest Path
+
+let count = 1;
+
+for(let i=0;i<allPaths.length;i++){
+
+    if(allPaths[i].length === minLength){
+
+        const div = document.createElement("div");
+
+        div.classList.add("pathItem");
+
+        div.style.background = "#d4edda";
+
+        div.style.fontWeight = "bold";
+
+        div.innerHTML =
+        "<b>Shortest " + count + " :</b> " + allPaths[i];
+
+        pathsContainer.appendChild(div);
+
+        count++;
+
+    }
+
+}
 };
